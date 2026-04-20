@@ -1,0 +1,46 @@
+MIT License
+
+Copyright (c) 2026 pato-gonzalez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Third-party attributions
+
+This repository indexes a catalog of 185 public design systems sourced from
+[alexpate/awesome-design-systems](https://github.com/alexpate/awesome-design-systems),
+released under the Unlicense (public domain). Full attribution in CREDITS.md.
+
+The `animated-landing-workflow` skill encodes a pipeline originally described
+by Viktor Oddy (@viktoroddy) on X:
+https://x.com/viktoroddy/status/2045492112054165813
+The skill describes the workflow; it does NOT bundle or redistribute any of
+the referenced tools (Claude Design, motionsites.ai, higgsfield.io, Dribbble,
+shots.so, land-book). All tools remain the property of their respective
+vendors and are subject to their own terms of service.
+
+The README references two external Claude Code skills by install command only
+(they are NOT bundled in this repository):
+
+- `arvindrk/extract-design-system` — MIT License, by arvindrk
+- `wshobson/agents@design-system-patterns` — MIT License, by wshobson
+
+Both remain the property and responsibility of their respective authors. See
+their repositories for full license text.
