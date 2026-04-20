@@ -50,6 +50,13 @@ Stack constraints:
 - Animation: use the `awwwards-animations` skill (GSAP with useGSAP / Framer Motion / Lenis).
   Pick the library per element — do not mix libraries on a single animation.
 - Tokens: tokens are defined at {path}. Use CSS custom properties; never hard-code values.
+- Animation tokens: durations and easings are tokens too. Define them as CSS custom
+  properties at `:root` (`--duration-*`, `--ease-*`) and reference them everywhere —
+  in CSS `transition` / `animation`, and in JS libraries via a small helper that reads
+  `getComputedStyle(document.documentElement).getPropertyValue('--duration-hero')`.
+  NEVER write literal `300ms` / `cubic-bezier(...)` inside a component. Tuning motion
+  feel across the page must require editing one `:root` block, not hunting through
+  components.
 - Accessibility: all motion must respect `prefers-reduced-motion`. Keyboard focus order must match visual order.
 
 Deliver:
@@ -115,6 +122,8 @@ Before declaring the implementation done, verify:
 | Failure | Fix |
 |---|---|
 | Claude Code hard-codes a color from the prototype | Re-issue the prompt with explicit "tokens at {path} are the source of truth; propose additions rather than hard-code" |
+| Animation durations / easings hard-coded inside components (e.g., `transition: 300ms cubic-bezier(...)`) | Require `var(--duration-*)` / `var(--ease-*)` usage everywhere. If a needed value doesn't exist, add it to `:root` with a semantic name (`--duration-hero`, not `--duration-800`). Rationale: tuning motion feel across a page should take one edit in `:root`, not a multi-file search-and-replace. |
+| JS animation libraries (GSAP, Framer Motion) written with literal numbers | Read tokens from `getComputedStyle(document.documentElement).getPropertyValue('--duration-hero')` via a small helper. Convert ms→s at the helper boundary, not in every callsite. |
 | Animation feels heavier than the prototype | Check FPS; likely dropped to Canvas when CSS/SVG would have sufficed. Revisit library choice. |
 | Motion runs even when `prefers-reduced-motion` is on | Ask for a reduced-motion guard at the component root (e.g., `useReducedMotion()` from Framer Motion, or a CSS `@media` wrap for CSS-animated elements) |
 | Bundle specifies motion Claude Code "can't reproduce" | Accept the nearest feasible alternative with a one-line explanation, or push back to Claude Design for a simpler motion spec. |

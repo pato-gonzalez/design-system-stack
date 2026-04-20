@@ -59,15 +59,66 @@ A folder (physical or digital) with 3–5 layout refs, 5–10 component shots, 2
 1. **Extract or define tokens.** If the landing inherits a brand, use `extract-design-system` (sister skill) to pull colors, type, spacing from the existing site. If greenfield, define from scratch using `design-system-patterns` guidance (primitive → semantic → component hierarchy).
 2. **Theming decisions.** Light / dark / brand variants? Single theme? Follow `design-system-patterns` CSS-custom-property patterns.
 3. **Variant system.** Pick your button/card/section variant strategy — `design-system-patterns` has CVA patterns ready to copy.
+4. **Animation tokens as CSS custom properties — non-negotiable.** Animation duration and easing are design values, not magic numbers. Define them once at the `:root` level and reference them everywhere. Adjusting motion feel across a page should take **one edit**, not a hunt through components.
+
+   ```css
+   /* :root — animation primitives */
+   :root {
+     /* Durations — semantic ramp */
+     --duration-instant: 100ms;
+     --duration-fast:    200ms;
+     --duration-base:    300ms;
+     --duration-slow:    500ms;
+     --duration-hero:    800ms;
+
+     /* Easings — named curves */
+     --ease-linear:     linear;
+     --ease-out:        cubic-bezier(0.16, 1, 0.3, 1);     /* out-quint  */
+     --ease-in-out:     cubic-bezier(0.87, 0, 0.13, 1);    /* in-out-quart */
+     --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1); /* mild overshoot */
+     --ease-anticipate: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+   }
+
+   /* Component — references tokens, no magic numbers */
+   .hero-heading {
+     transition: transform var(--duration-hero) var(--ease-out),
+                 opacity   var(--duration-base) var(--ease-out);
+   }
+   ```
+
+   Same rule applies inside JS animation libraries — wrap tokens in a small helper:
+
+   ```ts
+   const getMotionToken = (name: string) =>
+     getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
+
+   // GSAP
+   gsap.to(el, {
+     y: 0,
+     duration: parseFloat(getMotionToken('duration-hero')) / 1000, // ms → s
+     ease: getMotionToken('ease-out'),
+   });
+
+   // Framer Motion / Motion — transition prop
+   <motion.div
+     transition={{
+       duration: parseFloat(getMotionToken('duration-hero')) / 1000,
+       ease: [0.16, 1, 0.3, 1], // or resolve the CSS cubic-bezier into an array
+     }}
+   />
+   ```
 
 ### Output
 - Starter tokens file (CSS custom properties or JSON)
 - Theming approach documented (one sentence)
 - Variant-system approach documented (one sentence)
+- **Animation token set defined at `:root`** — duration ramp + easing curves — with semantic names, not numeric labels (`--duration-hero`, not `--duration-800`).
 
 ### Checks
-- [ ] Are your hero animation tokens (durations, easings) in the design system, not hard-coded?
+- [ ] Are your hero animation tokens (durations, easings) declared as CSS custom properties at `:root`?
+- [ ] Does any component transition/animation reference `var(--duration-*)` / `var(--ease-*)` rather than a hard-coded `300ms` / `cubic-bezier(...)`?
 - [ ] Does your color system survive a dark-mode test?
+- [ ] Sanity test: can you make the whole page feel "snappier" or "slower" by editing *only* the `:root` block? If no, you've leaked hard-coded values somewhere.
 
 ---
 

@@ -41,7 +41,7 @@ Full detail in `references/workflow-pipeline.md`. High-level:
 
 1. **Inspiration & framing** — pull layout references from `land-book`, component references from `Dribbble`, animated-background candidates from `motionsites.ai`. Capture 3–5 references per axis. Run precedent lookups through `awesome-design-systems` for industry-matched design systems.
 2. **Asset generation** — export chosen `motionsites` background → feed to an LLM (Claude) to generate the equivalent self-hosted implementation. Preview candidate hero/section animations in `higgsfield.io` (or Kling 3) to validate style.
-3. **Token & architecture decisions** — consult `design-system-patterns` for the token hierarchy, theming, and variant system. Consult `extract-design-system` if inheriting an existing brand.
+3. **Token & architecture decisions** — consult `design-system-patterns` for the token hierarchy, theming, and variant system. **Animation timing and easing are tokens too** — express them as CSS custom properties (`--duration-*`, `--ease-*`) so motion feel can be tuned in one place rather than hunted across components. Consult `extract-design-system` if inheriting an existing brand.
 4. **Visual prototype in Claude Design** — at `claude.ai/design`, assemble the landing from references, prompts, and uploaded assets. Iterate with inline comments + adjustment knobs (spacing, color, layout).
 5. **Handoff to Claude Code** — Claude Design packages a handoff bundle; pass it to Claude Code with one instruction. Delegate animation implementation to the `awwwards-animations` skill (GSAP / Motion / Lenis patterns).
 6. **Showcase & ship** — use `shots.so` to produce a demo reel of the finished animation for portfolio / pitch / social. Ship the code.
