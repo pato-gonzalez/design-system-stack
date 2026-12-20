@@ -122,6 +122,7 @@ An applied pipeline for producing top-tier animated landings with [Claude Design
 | [Dribbble](https://dribbble.com) | Component-level inspiration (buttons, stat cards, micro-interactions) |
 | [shots.so](https://shots.so) | Showcase / video-edit templates for portfolio & social posts |
 | [land-book](https://land-book.com) | Full-page landing templates as layout skeletons |
+| [ReMynd](https://remyndai.com) | Local photographic memory for your Mac and your AI agents. |
 
 The skill ships a 6-stage pipeline (inspiration → asset generation → token decisions → Claude Design prototype → Claude Code handoff → showcase) with per-stage checklists, prompts, and a handoff-bundle guide. It **uses** the other three skills in this stack (catalog lookups, token decisions, extraction if inheriting a brand) and **hands off** to animation-code skills like `awwwards-animations` at the implementation stage.
 
